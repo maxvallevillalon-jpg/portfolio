@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio - Professional Website Designer</title>
+  <meta name="description" content="Professional website design portfolio showcasing diverse industries and modern, responsive websites." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --primary: #6366f1;
+      --secondary: #8b5cf6;
+      --dark: #1e293b;
+      --light: #f8fafc;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      background: var(--light);
+    }
+    
+    h1, h2, h3 {
+      font-weight: 700;
+    }
+    
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    header p {
+      font-size: 1.3rem;
+      opacity: 0.95;
+    }
+    
+    /* Intro */
+    .intro {
+      padding: 4rem 2rem;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .intro h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+    }
+    
+    .intro p {
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 2rem;
+    }
+    
+    /* Portfolio Grid */
+    .portfolio-section {
+      padding: 3rem 2rem;
+      background: white;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+    
+    .portfolio-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    
+    .portfolio-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+    
+    .portfolio-image {
+      width: 100%;
+      height: 250px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      color: white;
+    }
+    
+    .portfolio-image i {
+      font-size: 5rem;
+    }
+    
+    .portfolio-content {
+      padding: 2rem;
+    }
+    
+    .portfolio-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+    
+    .portfolio-tag {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    
+    .portfolio-content p {
+      color: #666;
+      margin-bottom: 1rem;
+    }
+    
+    .portfolio-link {
+      display: inline-block;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    
+    .portfolio-link:hover {
+      color: var(--secondary);
+    }
+    
+    /* Stats */
+    .stats {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 4rem 2rem;
+      margin-top: 3rem;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .stat-item h3 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-item p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    
+    /* CTA */
+    .cta {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: white;
+    }
+    
+    .cta h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+    
+    .cta p {
+      font-size: 1.2rem;
+      color: #666;
+      margin-bottom: 2rem;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      font-size: 1.1rem;
+    }
+    
+    .btn:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+    
+    @media (max-width: 768px) {
+      header h1 { font-size: 2rem; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .intro h2 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Portfolio</h1>
+    <p>Professional Website Designer & Developer</p>
+  </header>
+
+  <section class="intro">
+    <h2>Diverse Industry Experience</h2>
+    <p>I create modern, responsive, and high-performing websites for businesses across multiple industries. Every site is custom-designed to reflect your brand and achieve your goals.</p>
+  </section>
+
+  <section class="portfolio-section">
+    <div class="container">
+      <div class="portfolio-grid">
+        <div class="portfolio-card" onclick="window.location.href='example-restaurant-site.html'">
+          <div class="portfolio-image"><i class="fas fa-utensils"></i></div>
+          <div class="portfolio-content">
+            <span class="portfolio-tag">Restaurant</span>
+            <h3>Restaurant Website</h3>
+            <p>Beautiful restaurant site with online menu, reservation system, and mobile-responsive design.</p>
+            <a href="example-restaurant-site.html" class="portfolio-link">View Site →</a>
+          </div>
+        </div>
+
+        <div class="portfolio-card" onclick="window.location.href='portfolio-gym.html'">
+          <div class="portfolio-image"><i class="fas fa-dumbbell"></i></div>
+          <div class="portfolio-content">
+            <span class="portfolio-tag">Fitness</span>
+            <h3>Gym & Fitness Center</h3>
+            <p>Dynamic fitness website with class schedules, membership plans, and vibrant design.</p>
+            <a href="portfolio-gym.html" class="portfolio-link">View Site →</a>
+          </div>
+        </div>
+
+        <div class="portfolio-card" onclick="window.location.href='portfolio-lawfirm.html'">
+          <div class="portfolio-image"><i class="fas fa-balance-scale"></i></div>
+          <div class="portfolio-content">
+            <span class="portfolio-tag">Legal Services</span>
+            <h3>Law Firm Website</h3>
+            <p>Professional legal site with practice areas, attorney profiles, and trust-building elements.</p>
+            <a href="portfolio-lawfirm.html" class="portfolio-link">View Site →</a>
+          </div>
+        </div>
+
+        <div class="portfolio-card" onclick="window.location.href='portfolio-salon.html'">
+          <div class="portfolio-image"><i class="fas fa-spa"></i></div>
+          <div class="portfolio-content">
+            <span class="portfolio-tag">Beauty & Wellness</span>
+            <h3>Salon & Spa Website</h3>
+            <p>Elegant spa website with service menus, online booking, and client testimonials.</p>
+            <a href="portfolio-salon.html" class="portfolio-link">View Site →</a>
+          </div>
+        </div>
+
+        <div class="portfolio-card" onclick="window.location.href='portfolio-realestate.html'">
+          <div class="portfolio-image"><i class="fas fa-home"></i></div>
+          <div class="portfolio-content">
+            <span class="portfolio-tag">Real Estate</span>
+            <h3>Real Estate Agent Site</h3>
+            <p>Professional property website with listings, search functionality, and agent profiles.</p>
+            <a href="portfolio-realestate.html" class="portfolio-link">View Site →</a>
+          </div>
+        </div>
+
+        <div class="portfolio-card" onclick="window.location.href='portfolio-photography.html'">
+          <div class="portfolio-image"><i class="fas fa-camera"></i></div>
+          <div class="portfolio-content">
+            <span class="portfolio-tag">Photography</span>
+            <h3>Photography Portfolio</h3>
+            <p>Stunning portfolio site with gallery, service packages, and booking system.</p>
+            <a href="portfolio-photography.html" class="portfolio-link">View Site →</a>
+          </div>
+        </div>
+
+        <div class="portfolio-card" onclick="window.location.href='portfolio-landscaping.html'">
+          <div class="portfolio-image"><i class="fas fa-seedling"></i></div>
+          <div class="portfolio-content">
+            <span class="portfolio-tag">Landscaping</span>
+            <h3>Landscaping Business</h3>
+            <p>Service-based site with portfolio, pricing, and project showcases.</p>
+            <a href="portfolio-landscaping.html" class="portfolio-link">View Site →</a>
+          </div>
+        </div>
+
+        <div class="portfolio-card" onclick="window.location.href='professional-template.html'">
+          <div class="portfolio-image"><i class="fas fa-briefcase"></i></div>
+          <div class="portfolio-content">
+            <span class="portfolio-tag">Business</span>
+            <h3>Generic Business Template</h3>
+            <p>Versatile business website adaptable to any industry or service.</p>
+            <a href="professional-template.html" class="portfolio-link">View Site →</a>
+          </div>
+        </div>
+
+        <div class="portfolio-card" onclick="window.location.href='quick-start-template.html'">
+          <div class="portfolio-image"><i class="fas fa-rocket"></i></div>
+          <div class="portfolio-content">
+            <span class="portfolio-tag">Corporate</span>
+            <h3>Quick Start Template</h3>
+            <p>Modern corporate template with features, stats, and testimonials.</p>
+            <a href="quick-start-template.html" class="portfolio-link">View Site →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h3>6+</h3>
+        <p>Industry Types</p>
+      </div>
+      <div class="stat-item">
+        <h3>100%</h3>
+        <p>Responsive Design</p>
+      </div>
+      <div class="stat-item">
+        <h3>Fast</h3>
+        <p>Delivery Times</p>
+      </div>
+      <div class="stat-item">
+        <h3>Modern</h3>
+        <p>Technology</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to Start Your Website Project?</h2>
+    <p>Let's discuss how I can help bring your vision to life</p>
+    <a href="#" class="btn">Get In Touch</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Professional Website Designer. All rights reserved.</p>
+    <p style="margin-top: 0.5rem; opacity: 0.8; font-size: 0.9rem;">Built with modern web technologies</p>
+  </footer>
+
+  <script>
+    // Add smooth scrolling
+    document.querySelectorAll('.portfolio-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.stopPropagation();
+      });
+    });
+  </script>
+</body>
+</html>
+
